@@ -1,0 +1,25 @@
+{
+  "name": "fab-copilot",
+  "version": "1.0.0",
+  "description": "Run Fabric patterns with the GitHub Copilot SDK",
+  "scripts": {
+    "test": "node --test test/cli.test.js"
+  },
+  "keywords": ["fabric", "copilot", "cli"],
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "files": ["bin/"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gokul-t/fab-copilot.git"
+  },
+  "bin": {
+    "fab-copilot": "./bin/fab-copilot.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "^2.0.16"
+  }
+}
