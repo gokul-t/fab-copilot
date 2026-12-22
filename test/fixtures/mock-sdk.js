@@ -21,9 +21,9 @@ class CopilotClient {
   }
 
   async createSession(options) {
-    assert.equal(options.model, "test-model");
+    assert.equal(options.model, process.env.MOCK_EXPECTED_MODEL || "test-model");
     assert.deepEqual(options.tools, { availableTools: [] });
-    assert.deepEqual(options.events, { streaming: true });
+    assert.equal(typeof options.events.streaming, "boolean");
     assert.deepEqual(options.systemMessage, { mode: "replace", content: "Test pattern" });
     log("create");
 
@@ -36,7 +36,15 @@ class CopilotClient {
       async sendAndWait({ prompt }) {
         assert.equal(prompt, process.env.MOCK_EXPECTED_INPUT);
         if (process.env.MOCK_SEND_ERROR) throw new Error("mock send failed");
-        onDelta({ data: { deltaContent: "mock response" } });
+        const content = process.env.MOCK_RESPONSE ?? "mock response";
+        if (options.events.streaming) {
+          onDelta?.({ data: { deltaContent: content } });
+        }
+        if (process.env.MOCK_CHECK_STREAM) {
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          log("response-complete");
+        }
+        return { data: { content } };
       },
       async disconnect() {
         log("disconnect");

@@ -33,6 +33,20 @@ fab-copilot --models
 fab-copilot --help
 ```
 
+The CLI accepts the Fabric-compatible `-p`/`--pattern`, `-l`/`--listpatterns`,
+`-L`/`--listmodels`, `-s`/`--stream`, `-o`/`--output`, `--readpattern`,
+`--extract`, `--extract-last`, and `--version` flags, plus `--print-prompt` and
+`--dry-run`. The older positional pattern, `--list`, and `--models` forms
+remain available. Flags for Fabric-specific providers and features (such as
+contexts, sessions, attachments, media transcription, web search, and serving
+its API) are not supported.
+
+Responses are buffered by default. Use `--stream` to print output as it arrives;
+code-block extraction buffers the response even when streaming is requested.
+`--print-prompt` and `--dry-run` show the system and user messages this wrapper
+would send, rather than Fabric's full rendered prompt. `--output` creates a
+new file and refuses to overwrite an existing one.
+
 `yt` is a separate transcript-producing command; it is not included here.
 Choose a model with `--model <id>` or set `COPILOT_MODEL`. The default is
 `auto`.
